@@ -1,0 +1,726 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+    line-height: 1.5;
+}
+
+#monthlyAnalytics {
+    display: none;
+}
+
+.category-analytics-section {
+    display: none;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background-color: #222;
+    color: white;
+    padding: 20px 30px;
+}
+
+header h1 {
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: opacity 0.2s;
+}
+
+nav a:hover {
+    opacity: 0.7;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+section h2 {
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+/* =========================
+   AUTH OVERLAY
+========================= */
+
+#authOverlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+
+/* =========================
+   AUTH CARD
+========================= */
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+
+    background-color: white;
+
+    padding: 30px;
+
+    border-radius: 14px;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Auth sections ke liye normal section styling hatao */
+
+.auth-card section {
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+}
+
+
+/* Login initially hidden */
+
+#loginSection {
+    display: none;
+}
+
+
+/* =========================
+   LOGIN / REGISTER SWITCH
+========================= */
+
+.auth-switch {
+    text-align: center;
+
+    margin-top: 18px;
+
+    font-size: 14px;
+    color: #666;
+}
+
+.auth-switch a {
+    color: #222;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   WELCOME
+========================= */
+.welcome-card {
+    background: linear-gradient(135deg, #222, #444);
+    color: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.welcome-card h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.welcome-card p {
+    color: #ddd;
+    font-size: 16px;
+}
+
+/* =========================
+   SUMMARY CARDS
+========================= */
+.summary-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    background-color: transparent;
+    padding: 0;
+    box-shadow: none;
+}
+
+.summary-cards>div {
+    flex: 1;
+    min-width: 200px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.summary-cards>div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+}
+
+.summary-cards h3 {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: normal;
+    color: #666;
+}
+
+.summary-cards p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #222;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+}
+
+label {
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    background-color: white;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #222;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 15px;
+    margin-top: 15px;
+    font-size: 15px;
+    background-color: #222;
+    color: white;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+td button {
+    margin-right: 5px;
+    margin-top: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+td button:first-child {
+    background-color: #222;
+}
+
+td button:last-child {
+    background-color: #777;
+}
+
+td button:last-child:hover {
+    background-color: #555;
+}
+
+/* =========================
+   MESSAGES
+========================= */
+
+#expenseMessage,
+#loginMessage,
+#registerMessage {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* =========================
+   TABLE
+========================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+th,
+td {
+    padding: 14px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+th {
+    background-color: #f5f5f5;
+    color: #555;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+td {
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: background-color 0.2s;
+}
+
+tbody tr:hover {
+    background-color: #f8f8f8;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================
+   EXPENSE FORM
+========================= */
+.expense-form-section {
+    padding: 30px;
+}
+
+.expense-form-section h2 {
+    margin-bottom: 20px;
+}
+
+.expense-form-section form {
+    max-width: 500px;
+}
+
+.expense-form-section input,
+.expense-form-section select {
+    margin-bottom: 5px;
+}
+
+.expense-form-section button {
+    margin-top: 18px;
+}
+
+/* =========================
+   CANCEL
+========================= */
+#cancelEditButton {
+    background-color: #777;
+}
+
+#cancelEditButton:hover {
+    opacity: 0.8;
+}
+#profileOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1050;
+    transition: opacity 0.3s ease;
+}
+
+#profileOverlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+#profilePanel {
+    position: fixed;
+    top: 0;
+    left: -380px;
+    width: 360px;
+    height: 100vh;
+    background: white;
+    padding: 25px;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.15);
+    z-index: 1100;
+    transition: left 0.3s ease;
+}
+
+#profilePanel.active {
+    left: 0;
+}
+
+.profile-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.profile-panel-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+#closeProfile {
+    margin: 0;
+    padding: 5px 10px;
+    background: transparent;
+    color: #222;
+    font-size: 28px;
+    line-height: 1;
+}
+
+#closeProfile:hover {
+    background: #f2f2f2;
+}
+
+.profile-info {
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.profile-info h3 {
+    padding: 18px;
+    margin: 0;
+    background: #f5f5f5;
+    font-size: 16px;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 18px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.profile-row span {
+    color: #666;
+    font-size: 14px;
+}
+
+.profile-row strong {
+    color: #222;
+    font-size: 15px;
+}
+.profile-logout-button {
+    display: block;
+    margin: 150px auto 0;
+    padding: 11px 28px;
+    background-color: #222;
+    color: white;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.profile-logout-button:hover {
+    background-color: #444;
+    opacity: 1;
+}
+.analytics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.analytics-header h2 {
+    margin-bottom: 0;
+}
+
+#closeCategoryAnalytics {
+    display: block;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 40px;
+    text-align: center;
+    cursor: pointer;
+}
+
+#closeCategoryAnalytics:hover {
+    background: #444;
+}
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+    main {
+        padding: 15px;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    #profilePanel {
+    width: 85%;
+    left: -85%;
+    }
+    .auth-card {
+        width: calc(100% - 30px);
+        padding: 25px;
+    }
+
+    .summary-cards {
+        flex-direction: column;
+    }
+
+    .summary-cards>div {
+    flex: 1;
+    min-width: 200px;
+    padding: 24px;
+    background-color: white;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    .category-insights {
+        flex-direction: column;
+    }
+
+    .expense-filters {
+        flex-direction: column;
+    }
+
+    .expense-filters select {
+        width: 100%;
+    }
+}
+
+/* =========================
+   ANALYTICS
+========================= */
+
+.analytics-section {
+    padding: 25px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    margin-top: 20px;
+}
+
+.category-chart-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    margin-top: 20px;
+}
+
+#monthlyExpenseCard {
+    cursor: pointer;
+}
+
+#monthlyExpenseCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+}
+
+/* =========================
+   CATEGORY AMOUNTS
+========================= */
+#categoryAmounts {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.category-amount-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #f7f7f7;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+}
+
+.category-amount-row span {
+    font-size: 14px;
+    color: #555;
+}
+
+.category-amount-row strong {
+    font-size: 15px;
+    color: #222;
+}
+
+.category-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding: 15px;
+    border-top: 2px solid #222;
+    font-size: 16px;
+}
+
+.category-total-row span {
+    font-weight: bold;
+    color: #222;
+}
+
+.category-total-row strong {
+    font-size: 17px;
+    color: #222;
+}
+
+.category-insights {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.category-insights>div {
+    flex: 1;
+    padding: 18px;
+    background: #f7f7f7;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+}
+
+.category-insights h3 {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: normal;
+    color: #666;
+}
+
+.category-insights p {
+    font-size: 20px;
+    font-weight: bold;
+    color: #222;
+}
+
+/* =========================
+    EXPENSE FILTER
+========================= */
+.expense-filters {
+    display: flex;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.expense-filters input,
+.expense-filters select {
+    margin-top: 0;
+}
+
+.expense-filters input {
+    flex: 1;
+}
+
+.expense-filters select {
+    width: 200px;
+}
+
+#emptyExpenseState {
+    display: none;
+    text-align: center;
+    padding: 45px 20px;
+    margin-top: 15px;
+}
+
+#emptyExpenseState h3 {
+    margin-bottom: 10px;
+    font-size: 25px;
+    color: #222;
+}
+
+#emptyExpenseState p {
+    font-size: 14px;
+    color: #777;
+}

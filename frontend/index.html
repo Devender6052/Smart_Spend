@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Spend</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="authOverlay">
+        <div class="auth-card">
+            <!-- REGISTER -->
+            <section id="registerSection">
+                <h2>Create Account</h2>
+                <form id="registerForm">
+                    <label for="registerName">Name:</label>
+                    <input type="text" id="registerName" required>
+                    <label for="registerEmail">Email:</label>
+                    <input type="email" id="registerEmail" required>
+                    <label for="registerPassword">Password:</label>
+                    <input type="password" id="registerPassword" required>
+                    <button type="submit">Register</button>
+                    <p id="registerMessage"></p>
+                </form>
+                <p class="auth-switch">
+                    Already registered?
+                    <a href="#" id="showLogin">Login</a>
+                </p>
+            </section>
+            <!-- LOGIN -->
+            <section id="loginSection">
+                <h2>Welcome Back</h2>
+                <form id="loginForm">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" required>
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" required>
+                    <button type="submit">Login</button>
+                    <p id="loginMessage"></p>
+                </form>
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="#" id="showRegister">Register</a>
+                </p>
+            </section>
+        </div>
+    </div>
+    <header>
+        <h1>SmartSpend</h1>
+        <nav>
+            <a href="#dashboardSection">Dashboard</a>
+            <a href="#expensesSection">Expenses</a>
+            <a href="#profileSection">Profile</a>
+        </nav>
+    </header>
+    <main>
+        <section class="welcome-card" d="dashboardSection">
+            <h2>Welcome to SmartSpend</h2>
+            <p>Track and manage your expenses.</p>
+        </section>
+        <section class="summary-cards">
+            <div>
+                <h3>Total Expenses</h3>
+                <p id="totalExpenses">₹0</p>
+            </div>
+
+            <div id="monthlyExpenseCard">
+                <h3>This Month</h3>
+                <p id="monthlyExpenses">₹0</p>
+            </div>
+            <div>
+                <h3>Number of Expenses</h3>
+                <p id="expenseCount">0</p>
+            </div>
+        </section>
+        <section class="analytics-section" id="monthlyAnalytics">
+            <h2>Monthly Spending</h2>
+            <div class="chart-container">
+                <canvas id="monthlySpendingChart"></canvas>
+            </div>
+        </section>
+        <section class="category-analytics-section" id="categoryAnalytics">
+            <div class="analytics-header">
+                <h2 id="selectedMonthTitle">Category Analytics</h2>
+                <button id="closeCategoryAnalytics">×</button>
+            </div>
+            <div class="category-chart-container">
+                <canvas id="categorySpendingChart"></canvas>
+            </div>
+            <div id="categoryAmounts"></div>
+            <div class="category-insights">
+                <div>
+                    <h3>Highest Spending Category</h3>
+                    <p id="highestCategory">-</p>
+                </div>
+                <div>
+                    <h3>Total Transactions</h3>
+                    <p id="selectedMonthCount">0</p>
+                </div>
+                <div>
+                    <h3>Average Expense</h3>
+                    <p id="averageExpense">₹0</p>
+                </div>
+            </div>
+        </section>
+        <section id="expensesSection">
+            <h2>Recent Expenses</h2>
+            <div class="expense-filters">
+                <input type="text" id="expenseSearch" placeholder="Search expenses...">
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="1">Food</option>
+                    <option value="2">Travel</option>
+                    <option value="3">Shopping</option>
+                    <option value="4">Bills</option>
+                    <option value="5">Entertainment</option>
+                    <option value="6">Education</option>
+                    <option value="7">Health</option>
+                    <option value="8">Other</option>
+                </select>
+            </div>
+            <table id="expenseTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="expenseTableBody">
+                </tbody>
+            </table>
+            <div id="emptyExpenseState">
+                <h3>No expenses found</h3>
+                <p>Try adding an expense or changing your filters. </p>
+            </div>
+        </section>
+        <div id="profileOverlay"></div>
+        <div id="profilePanel">
+            <div class="profile-panel-header">
+                <h2>Profile</h2>
+                <button id="closeProfile">x</button>
+            </div>
+
+            <div class="profile-info">
+                <h3>Account Information</h3>
+
+                <div class="profile-row">
+                    <span>Name</span>
+                    <strong id="profileName">-</strong>
+                </div>
+
+                <div class="profile-row">
+                    <span>Email</span>
+                    <strong id="profileEmail">-</strong>
+                </div>
+            </div>
+            <button id="profileLogoutButton" class="profile-logout-button">
+                Logout
+            </button>
+        </div>
+        <section class="expense-form-section">
+            <h2>Add Expense</h2>
+
+            <form id="expenseForm">
+                <label for="description">Description:</label>
+                <input type="text" id="description" name="description">
+
+                <label for="amount">Amount:</label>
+                <input type="number" id="amount" name="amount" step="0.01" min="0.01">
+
+                <label for="category">Category:</label>
+                <select id="category" name="category">
+                    <option value="1">Food</option>
+                    <option value="2">Travel</option>
+                    <option value="3">Shopping</option>
+                    <option value="4">Bills</option>
+                    <option value="5">Entertainment</option>
+                    <option value="6">Education</option>
+                    <option value="7">Health</option>
+                    <option value="8">Other</option>
+                </select>
+
+                <label for="expenseDate">Date:</label>
+                <input type="date" id="expenseDate" required>
+
+                <button type="submit" id="expenseSubmitButton">Add Expense</button>
+                <p id="expenseMessage"></p>
+                <button type="button" id="cancelEditButton" style="display: none;">Cancel Edit</button>
+            </form>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
